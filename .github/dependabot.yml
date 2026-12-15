@@ -3,12 +3,13 @@ updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     commit-message:
       prefix: "ci"
-    # One PR per week, not one per action. CI breakage on a major bump is
+    # One PR per cycle, not one per action. CI breakage on a major bump is
     # caught by the workflow run in the PR itself, and a grouped revert is
-    # cheap.
+    # cheap. Monthly cadence: the project's pace is feature-driven, so the
+    # chore treadmill shouldn't set the tempo.
     groups:
       ci-deps:
         patterns:
@@ -17,7 +18,7 @@ updates:
   - package-ecosystem: "maven"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     open-pull-requests-limit: 5
     ignore:
       # Spring Boot 4 is a deliberate migration project, not a Tuesday PR
@@ -42,7 +43,7 @@ updates:
   - package-ecosystem: "gradle"
     directory: "/brp-mod"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     ignore:
       # The testImplementation pin must stay inside the jarJar range in
       # brp-mod/build.gradle.kts. Dependabot bumps the pin alone: CI stays
@@ -66,7 +67,7 @@ updates:
   - package-ecosystem: "docker"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     commit-message:
       prefix: "deps"
     groups:
